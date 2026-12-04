@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://btptk47flqdsl" path="res://green2.png" id="2_0e48y"]
 [ext_resource type="Texture2D" uid="uid://7ic2l6gwrkux" path="res://player.png" id="2_0hol4"]
 [ext_resource type="Script" uid="uid://ywnlv4xvqbfk" path="res://jump-label.gd" id="2_kdubu"]
+[ext_resource type="Script" uid="uid://gosc3icro1u3" path="res://sprintlabel.gd" id="3_d21ai"]
 [ext_resource type="Texture2D" uid="uid://bkcsys7xl3lug" path="res://grass.png" id="4_0hol4"]
 [ext_resource type="Script" uid="uid://c4i2kil3k0rrj" path="res://fps.gd" id="5_q6r6c"]
 
@@ -494,6 +495,15 @@ offset_right = 80.0
 offset_bottom = 48.0
 text = "JUMP Power: 0"
 script = ExtResource("2_kdubu")
+player = NodePath("../../../Player")
+
+[node name="SPRINT Label" type="Label" parent="CanvasLayer/Control" unique_id=1429185669 node_paths=PackedStringArray("player")]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 49.0
+offset_right = 121.0
+offset_bottom = 72.0
+script = ExtResource("3_d21ai")
 player = NodePath("../../../Player")
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=1556208947]

@@ -3,7 +3,7 @@ extends CharacterBody2D
 @onready var shape2: CollisionShape2D = $CollisionShape2D2
 @onready var shape2_offset_x: float = shape2.position.x
 var hold_time: float = 0.0
-const SPEED = 300.0
+var SPEED = 300.0
 const JUMP_VELOCITY = -500.0
 const MAX_JUMP = 0.25
 var jump_power_text = 0
@@ -17,6 +17,8 @@ func _physics_process(delta: float) -> void:
 		hold_time = min(hold_time, MAX_JUMP)
 		var jump_power = clamp(hold_time, 0.18, MAX_JUMP)
 		jump_power_text = jump_power
+		if jump_power == MAX_JUMP:
+			velocity.y = JUMP_VELOCITY * jump_power * 4
 		
 	if Input.is_action_just_released("jump"):
 		var jump_power = clamp(hold_time, 0.18, MAX_JUMP)
@@ -28,6 +30,11 @@ func _physics_process(delta: float) -> void:
 	
 	if Input.is_action_just_pressed("reset"):
 		global_position = Vector2(0, 0)
+
+	if Input.is_action_pressed("run"):
+		SPEED = 400
+	if Input.is_action_just_released("run"):
+		SPEED = 300
 
 	var direction := Input.get_axis("left", "right")
 	if direction > 0:
@@ -41,5 +48,9 @@ func _physics_process(delta: float) -> void:
 		velocity.x = direction * SPEED
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
+	
+	
+	if global_position.y > 550:
+		global_position = Vector2(0, 0)
 
 	move_and_slide()
