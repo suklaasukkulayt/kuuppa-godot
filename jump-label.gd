@@ -2,5 +2,4 @@ extends Label
 @export var player: CharacterBody2D
 
 func _process(_delta: float) -> void:
-	if player != null:
-		text = "JUMP Power: %.2f" % player.jump_power_text
+	text = "JUMP Power: %.2f" % player.jump_power_text

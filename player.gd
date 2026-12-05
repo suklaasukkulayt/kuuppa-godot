@@ -53,4 +53,4 @@ func _physics_process(delta: float) -> void:
 	if global_position.y > 550:
 		global_position = Vector2(0, 0)
 
-	move_and_slide()
+	move_and_slide()	
