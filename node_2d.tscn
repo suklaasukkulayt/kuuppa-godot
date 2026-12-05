@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://ywnlv4xvqbfk" path="res://jump-label.gd" id="2_kdubu"]
 [ext_resource type="Script" uid="uid://gosc3icro1u3" path="res://sprintlabel.gd" id="3_d21ai"]
 [ext_resource type="Texture2D" uid="uid://bkcsys7xl3lug" path="res://grass.png" id="4_0hol4"]
+[ext_resource type="Texture2D" uid="uid://c64lb7ekaa8s" path="res://sky2.png" id="4_rj586"]
 [ext_resource type="Script" uid="uid://c4i2kil3k0rrj" path="res://fps.gd" id="5_q6r6c"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pa3pj"]
@@ -466,10 +467,10 @@ sources/1 = SubResource("TileSetAtlasSource_q6r6c")
 
 [node name="Node2D" type="Node2D" unique_id=944030405]
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1777828300]
+[node name="HUD-CanvasLayer" type="CanvasLayer" parent="." unique_id=1777828300]
 layer = 2
 
-[node name="Control" type="Control" parent="CanvasLayer" unique_id=2076530380]
+[node name="Control" type="Control" parent="HUD-CanvasLayer" unique_id=2076530380]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -481,7 +482,7 @@ offset_bottom = -7.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="FPS Label" type="Label" parent="CanvasLayer/Control" unique_id=1452800187]
+[node name="FPS Label" type="Label" parent="HUD-CanvasLayer/Control" unique_id=1452800187]
 layout_mode = 0
 offset_left = 8.0
 offset_top = 4.0
@@ -490,7 +491,7 @@ offset_bottom = 27.0
 text = "FPS: NaN"
 script = ExtResource("5_q6r6c")
 
-[node name="JUMP Label" type="Label" parent="CanvasLayer/Control" unique_id=2105255357 node_paths=PackedStringArray("player")]
+[node name="JUMP Label" type="Label" parent="HUD-CanvasLayer/Control" unique_id=2105255357 node_paths=PackedStringArray("player")]
 layout_mode = 0
 offset_left = 9.0
 offset_top = 25.0
@@ -500,7 +501,7 @@ text = "JUMP Power: 0"
 script = ExtResource("2_kdubu")
 player = NodePath("../../../Player")
 
-[node name="SPRINT Label" type="Label" parent="CanvasLayer/Control" unique_id=1429185669 node_paths=PackedStringArray("player")]
+[node name="SPRINT Label" type="Label" parent="HUD-CanvasLayer/Control" unique_id=1429185669 node_paths=PackedStringArray("player")]
 layout_mode = 0
 offset_left = 9.0
 offset_top = 49.0
@@ -509,12 +510,31 @@ offset_bottom = 72.0
 script = ExtResource("3_d21ai")
 player = NodePath("../../../Player")
 
+[node name="BG-CanvasLayer" type="CanvasLayer" parent="." unique_id=336862479]
+layer = -1
+
+[node name="TextureRect" type="TextureRect" parent="BG-CanvasLayer" unique_id=454892925]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_rj586")
+expand_mode = 1
+stretch_mode = 6
+
 [node name="Player" type="CharacterBody2D" parent="." unique_id=1556208947]
 script = ExtResource("1_epypp")
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1262483474]
 position_smoothing_enabled = true
 position_smoothing_speed = 7.0
+
+[node name="Sprite2D2" type="Sprite2D" parent="Player" unique_id=1995524681]
+visible = false
+position = Vector2(-6.000004, 1)
+scale = Vector2(6.73, 8.199999)
+texture = ExtResource("4_rj586")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=237188813]
 position = Vector2(0.4385662, -0.091537476)
